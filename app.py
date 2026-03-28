@@ -382,46 +382,46 @@ def upload():
                  with open(path, 'r') as f:
                      reader = csv.reader(f); next(reader)
                      counts = {"Normal": 0, "Grayhole": 0, "Blackhole": 0, "TDMA": 0, "Flooding": 0, "Anomaly": 0}
-                     affected_node_ids = []
-                     rows_to_process, row_metadata = [], []
+                     node_report = {}; rows_to_process, row_metadata = [], []
+                     
                      for i, row in enumerate(reader):
                           if i > 250: break
                           try:
                               feat = [float(x) for x in row[:18]]
                               rows_to_process.append(feat); row_metadata.append(str(row[0]))
                           except: continue
+                     
                      if rows_to_process:
                           preds = perform_batch_forensic_classification(rows_to_process, use_ml=True)
+                          
+                          # Log individual nodes to forensic history (Professional Granularity)
                           for p, nid in zip(preds, row_metadata):
-                               counts[p] = counts.get(p, 0) + 1
-                               if p != "Normal": affected_node_ids.append(nid)
+                              counts[p] = counts.get(p, 0) + 1
+                              
+                              # Track nodes individually for System Status
+                              clean_id = str(nid).split('.')[0].strip() if nid else "Node-01"
+                              if clean_id not in node_report: node_report[clean_id] = {}
+                              node_report[clean_id][p] = node_report[clean_id].get(p, 0) + 1
+                          
+                          # Log each found node/attack to DB
+                          for cnid, catts in node_report.items():
+                              for catype, ccount in catts.items():
+                                  log_forensic(catype, node=cnid, details=f"Dataset Scan: {file.filename}", count=ccount)
+
                           i = len(rows_to_process)
+                     
                      attacks_detected = {k: v for k, v in counts.items() if k != "Normal" and v > 0}
                      if not attacks_detected:
                          res = "Normal"
                      else:
-                         # Special Priority for Anomalies: Even a low detection count (v >= 2) is significant
-                         print(f"[FORENSIC SCAN] Detected: {attacks_detected}")
-                         # High-Confidence Threshold: Requires 8+ detections AND >5% of total sampled rows
                          significant = {k: v for k, v in attacks_detected.items() if (v >= 8 and v >= i * 0.05)}
-                         
-                         if significant:
-                             res = max(significant, key=significant.get)
-                             if res != "Normal" and res != "Anomaly":
-                                 counts[res] = counts.get(res, 0) + counts.get("Anomaly", 0)
-                                 counts["Anomaly"] = 0
-                         else:
-                             res = "Normal" # Noise filtering
-             except: res = "Normal"
+                         res = max(significant, key=significant.get) if significant else "Normal"
+             except Exception as e:
+                 print(f"Error during upload trace: {e}")
+                 res = "Normal"
              
              info = ATTACK_INFO.get(res.lower(), ATTACK_INFO["unknown"])
              prevention = TECHNICAL_PREVENTION.get(res.lower(), "Continuous monitoring recommended.")
-             
-             # Log the DETAILED results of the scan (all counts) into history
-             node_label = ", ".join(list(set(affected_node_ids))[:4]) if affected_node_ids else "Bulk-Upload"
-             for atype, acount in counts.items():
-                 if acount > 0:
-                     log_forensic(atype, node=node_label, details=f"Dataset Scan: {file.filename}", count=acount)
              
              return render_template('upload.html', 
                                   analysis_done=True, 
@@ -479,31 +479,68 @@ def get_stats():
     logs = conn.execute("SELECT * FROM forensic_logs WHERE user_email = ? ORDER BY timestamp DESC", (user,)).fetchall()
     conn.close()
     
-    counts = {"Normal": 0, "Grayhole": 0, "Blackhole": 0, "TDMA": 0, "Flooding": 0, "Anomaly": 0}
-    
-    # Analyze the full history for the Donut Chart (Counting packets, not just events)
-    for l in logs:
-        t = l['attack_type'].title() if l['attack_type'] else "Normal"
-        ocount = l['occurrence_count'] if l['occurrence_count'] else 1
-        if t in counts: counts[t] += ocount
-        else: counts["Anomaly"] += ocount
-        
-    # Determine Primary Attack: Prioritize the LATEST detection (if non-normal)
-    # Otherwise fallback to the most frequent attack in the last 10 logs
+    # Identify EVERYTHING related to the LATEST Scan Session
     primary = "Normal"
+    session_counts = {}
+    latest_ts = None
+    
     if logs:
-        latest = logs[0]['attack_type'].title() if logs[0]['attack_type'] else "Normal"
-        if latest != "Normal":
-            primary = latest
+        # 1. Group the latest session by timestamp
+        latest_ts = logs[0]['timestamp']
+        latest_session = [l for l in logs if l['timestamp'] == latest_ts]
+        
+        # 2. Determine the Primary Attack (Winner of that session)
+        for l in latest_session:
+            t = l['attack_type'].title() if l['attack_type'] else "Normal"
+            if t != "Normal":
+                session_counts[t] = session_counts.get(t, 0) + (l['occurrence_count'] if l['occurrence_count'] else 1)
+        
+        if session_counts:
+            primary = max(session_counts, key=session_counts.get)
         else:
-            # Check the last 10 logs for any significant threat
+            # Fallback for historical context if latest scan was "Normal"
             recent_attacks = [l['attack_type'].title() for l in logs[:10] if l['attack_type'] and l['attack_type'].title() != "Normal"]
             if recent_attacks:
                 from collections import Counter
                 primary = Counter(recent_attacks).most_common(1)[0][0]
 
-    # Populate affected nodes from the recent suspicious logs
-    affected_nodes = [{"node": l['node_id'], "count": 1} for l in logs if l['attack_type'] and l['attack_type'].title() != "Normal"][:10]
+    counts = {"Normal": 0, "Grayhole": 0, "Blackhole": 0, "TDMA": 0, "Flooding": 0, "Anomaly": 0}
+    
+    # 3. Final Aggregation for Donut Chart (Merging Anomaly into Primary)
+    if logs and latest_ts:
+        latest_session_logs = [l for l in logs if l['timestamp'] == latest_ts]
+        for l in latest_session_logs:
+            raw_t = str(l['attack_type']).upper() if l['attack_type'] else "NORMAL"
+            ocount = l['occurrence_count'] if l['occurrence_count'] else 1
+            
+            # CONSISTENCY SYNC: If we identified a primary attack, fold "Anomalies" into it
+            if raw_t == "ANOMALY" and primary != "Normal" and primary != "Anomaly":
+                raw_t = primary.upper()
+
+            found = False
+            for key in counts.keys():
+                if key.upper() == raw_t:
+                    counts[key] += ocount
+                    found = True
+                    break
+            if not found: counts["Anomaly"] += ocount
+    else:
+        counts["Normal"] = 100
+
+
+    # 4. Populate affected nodes (Individual Node Hitlist)
+    latest_ts = logs[0]['timestamp'] if logs else None
+    node_map = {}
+    if logs and latest_ts:
+        for l in logs:
+            if l['timestamp'] == latest_ts and l['attack_type'] and l['attack_type'] != "Normal":
+                ocount = l['occurrence_count'] if l['occurrence_count'] else 1
+                nid = str(l['node_id']).strip()
+                if nid and nid != "Traffic-Monitor":
+                    node_map[nid] = node_map.get(nid, 0) + ocount
+    
+    # Sort by frequency and take Top 10
+    affected_nodes = [{"node": n, "count": c} for n, c in sorted(node_map.items(), key=lambda x: x[1], reverse=True)][:10]
 
     response = {
         "status": "success",
