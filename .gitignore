@@ -1,0 +1,22 @@
+# Security & Credentials
+.env
+.flaskenv
+
+# Database & Storage
+*.db
+uploads/
+generated_attack_files/
+
+# Python Virtual Environment & Cache
+venv/
+env/
+__pycache__/
+*.pyc
+
+# ML Models (Large Binary Files)
+# joblib.load('unified_ensemble_model.pkl')
+# unified_ensemble_model.pkl
+
+# System Junk
+.DS_Store
+Thumbs.db

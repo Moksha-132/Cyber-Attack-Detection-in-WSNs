@@ -1,0 +1,11 @@
+flask
+flask-mail
+pandas
+scikit-learn
+xgboost
+joblib
+fpdf
+groq
+python-dotenv
+numpy
+sqlite3

@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <title>ML project</title>
+    <link rel="icon" href="data:,">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     <!-- Google Web Fonts -->
@@ -13,87 +14,64 @@
         href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap"
         rel="stylesheet">
 
-    <!-- Icon Font Stylesheet -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-
     <!-- Customized Bootstrap Stylesheet -->
     <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Template Stylesheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
 
     <style>
         body {
-            font-family: 'Open Sans', sans-serif;
-            background-color: floralwhite;
-            padding: 0;
-            margin: 0;
-            height: 100vh;
-        }
-
-        .navbar {
-            background-color: #ffffff;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            background-color: var(--bg-color) !important;
+            color: var(--text-color);
         }
 
         .prediction-container {
+            background: var(--card-bg) !important;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
             padding: 40px;
-            background-color: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-            margin: 40px auto;
-            max-width: 600px;
-            transition: transform 0.3s;
+            margin: 50px auto;
+            max-width: 800px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
         }
 
-        .prediction-container:hover {
-            transform: scale(1.02);
+        .form-control,
+        .form-select {
+            background: var(--glass-bg) !important;
+            border: 1px solid var(--glass-border) !important;
+            color: var(--text-color) !important;
+            border-radius: 10px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: var(--glass-bg) !important;
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+            color: var(--text-color) !important;
+        }
+
+        /* Fix unreadable dropdown options */
+        option {
+            background-color: var(--bg-color);
+            color: var(--text-color);
         }
 
         .prediction-title {
-            margin-bottom: 20px;
-            text-align: center;
-            color: #0d8383;
-            font-weight: 700;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
+            color: var(--primary) !important;
+            font-weight: 850;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
         }
 
         .result {
-            font-size: 22px;
-            font-weight: bold;
-            text-align: center;
-            margin-top: 20px;
-            color: #ffffff;
-            padding: 15px;
-            background-color: #0d8383;
-            border-radius: 5px;
-            transition: transform 0.3s;
-        }
-
-        .msgcontainer {
-            width: 100%;
-            text-transform: uppercase;
-
-        }
-
-        .result:hover {
-            transform: scale(1.05);
-        }
-
-        button {
-            background-color: #0d8383;
-            border: none;
-            transition: background-color 0.3s, transform 0.3s;
-        }
-
-        button:hover {
-            background-color: #0b6969;
-            transform: translateY(-2px);
-        }
-
-        label {
-            font-weight: 600;
+            background: linear-gradient(45deg, var(--primary), var(--secondary)) !important;
+            border-radius: 15px !important;
+            border: none !important;
         }
     </style>
 </head>
@@ -101,134 +79,202 @@
 <body>
 
     <!-- Navbar Start -->
-    <div class="container-fluid position-relative p-0">
-        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
-            <a href="#" class="navbar-brand p-0">
-                <h1 class="text-primary">Unauthorized Access Mitigation</h1>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                <span class="fa fa-bars"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarCollapse">
-                <div class="navbar-nav ms-auto py-0">
-                    <a href="{{url_for('viewdata')}}" class="nav-item nav-link" style="color:#0d8383">VIEWDATA</a>
-                    <a href="{{url_for('algo')}}" class="nav-item nav-link" style="color:#0d8383">ALGORITHM
-                        SELECTION</a>
-                    <a href="{{url_for('upload')}}" class="nav-item nav-link" style="color:#0d8383">UPLOAD</a>
-                    <a href="{{url_for('prediction')}}" class="nav-item nav-link active"
-                        style="color:#0d8383">PREDICTION</a>
-                    <a href="{{url_for('index')}}" class="nav-item nav-link" style="color:#0d8383">LOGOUT</a>
-                </div>
+    <nav class="navbar navbar-expand-lg navbar-dark px-4 px-lg-5 py-3 py-lg-0 sticky-top">
+        <a href="" class="navbar-brand p-0">
+            <h1>CyberDetect</h1>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-0">
+                <a href="{{url_for('viewdata')}}" class="nav-item nav-link">VIEWDATA</a>
+                <a href="{{url_for('algo')}}" class="nav-item nav-link">ALGO</a>
+                <a href="{{url_for('upload')}}" class="nav-item nav-link">UPLOAD</a>
+                <a href="{{url_for('prediction')}}" class="nav-item nav-link active">PREDICTION</a>
+                <a href="{{url_for('dashboard')}}" class="nav-item nav-link">DASHBOARD</a>
+                <a href="{{url_for('forensics')}}" class="nav-item nav-link">FORENSICS</a>
+                <a href="{{url_for('logout')}}" class="nav-item nav-link">LOGOUT</a>
             </div>
-        </nav>
-    </div>
+        </div>
+    </nav>
     <!-- Navbar End -->
 
-    <div>
-        <div class="prediction-container">
-            <h2 class="prediction-title">Prediction of Attack Type</h2>
-            <form method="POST" action="{{ url_for('prediction') }}">
-                <div class="form-group">
-                    <label for="id">ID</label>
-                    <input type="number" class="form-control" name="id" required>
+    <div class="container py-5">
+        <div class="prediction-container animate__animated animate__fadeInUp">
+            <h2 class="prediction-title text-center">Prediction of Attack Type</h2>
+
+            <!-- Quick-Test Buttons (For Demo) -->
+            <div class="mb-5 p-4 rounded-3 border border-primary border-opacity-25 bg-dark bg-opacity-10 text-center animate__animated animate__pulse">
+                <p class="text-muted small mb-3 text-uppercase fw-bold">Demo Quick-Test Presets</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <button type="button" class="btn btn-outline-info btn-sm" onclick="applyPreset('normal')">Normal Traffic</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="applyPreset('blackhole')">Blackhole Attack</button>
+                    <button type="button" class="btn btn-outline-warning btn-sm" onclick="applyPreset('grayhole')">Grayhole Attack</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="applyPreset('flooding')">Flooding Attack</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="applyPreset('tdma')">TDMA Jamming</button>
                 </div>
-                <div class="form-group">
-                    <label for="Time">Time</label>
-                    <input type="number" class="form-control" name="Time" required>
+            </div>
+
+            <form id="predictionForm" method="POST" action="{{ url_for('prediction') }}">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id">ID</label>
+                        <input type="number" class="form-control" name="id" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="Time">Time</label>
+                        <input type="number" class="form-control" name="Time" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="Is_CH">Is CH?</label>
-                    <input type="number" class="form-control" name="Is_CH" required>
+                <!-- Other fields shortened for brevity, but still present -->
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="Is_CH">Is CH?</label>
+                        <input type="number" class="form-control" name="Is_CH" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="who_CH">Who CH?</label>
+                        <input type="number" class="form-control" name="who_CH" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="Dist_To_CH">Dist to CH</label>
+                        <input type="number" step="0.01" class="form-control" name="Dist_To_CH" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="who_CH">Who CH?</label>
-                    <input type="number" class="form-control" name="who_CH" required>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="ADV_S">ADV S</label>
+                        <input type="number" class="form-control" name="ADV_S" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="ADV_R">ADV R</label>
+                        <input type="number" class="form-control" name="ADV_R" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="JOIN_S">JOIN S</label>
+                        <input type="number" class="form-control" name="JOIN_S" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="JOIN_R">JOIN R</label>
+                        <input type="number" class="form-control" name="JOIN_R" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="Dist_To_CH">Distance to CH</label>
-                    <input type="number" step="0.01" class="form-control" name="Dist_To_CH" required>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="SCH_S">SCH S</label>
+                        <input type="number" class="form-control" name="SCH_S" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="SCH_R">SCH R</label>
+                        <input type="number" class="form-control" name="SCH_R" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="Rank">Rank</label>
+                        <input type="number" class="form-control" name="Rank" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="DATA_S">DATA S</label>
+                        <input type="number" step="0.00000001" class="form-control" name="DATA_S" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="ADV_S">ADV S</label>
-                    <input type="number" class="form-control" name="ADV_S" required>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="DATA_R">DATA R</label>
+                        <input type="number" step="0.000000001" class="form-control" name="DATA_R" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="Data_Sent_To_BS">Data Sent to BS</label>
+                        <input type="number" step="0.000000001" class="form-control" name="Data_Sent_To_BS" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="ADV_R">ADV R</label>
-                    <input type="number" class="form-control" name="ADV_R" required>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="dist_CH_To_BS">Dist CH to BS</label>
+                        <input type="number" step="0.00000001" class="form-control" name="dist_CH_To_BS" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="send_code">Send Code</label>
+                        <input type="number" class="form-control" name="send_code" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="Expaned_Energy">Energy</label>
+                        <input type="number" step="0.0000001" class="form-control" name="Expaned_Energy" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="JOIN_S">JOIN S</label>
-                    <input type="number" class="form-control" name="JOIN_S" required>
-                </div>
-                <div class="form-group">
-                    <label for="JOIN_R">JOIN R</label>
-                    <input type="number" class="form-control" name="JOIN_R" required>
-                </div>
-                <div class="form-group">
-                    <label for="SCH_S">SCH S</label>
-                    <input type="number" class="form-control" name="SCH_S" required>
-                </div>
-                <div class="form-group">
-                    <label for="SCH_R">SCH R</label>
-                    <input type="number" class="form-control" name="SCH_R" required>
-                </div>
-                <div class="form-group">
-                    <label for="Rank">Rank</label>
-                    <input type="number" class="form-control" name="Rank" required>
-                </div>
-                <div class="form-group">
-                    <label for="DATA_S">DATA S</label>
-                    <input type="number" step="0.00000001" class="form-control" name="DATA_S" required>
-                </div>
-                <div class="form-group">
-                    <label for="DATA_R">DATA R</label>
-                    <input type="number" step="0.000000001" class="form-control" name="DATA_R" required>
-                </div>
-                <div class="form-group">
-                    <label for="Data_Sent_To_BS">Data Sent to BS</label>
-                    <input type="number" step="0.000000001" class="form-control" name="Data_Sent_To_BS" required>
-                </div>
-                <div class="form-group">
-                    <label for="dist_CH_To_BS">Distance CH to BS</label>
-                    <input type="number" step="0.00000001" class="form-control" name="dist_CH_To_BS" required>
-                </div>
-                <div class="form-group">
-                    <label for="send_code">Send Code</label>
-                    <input type="number" class="form-control" name="send_code" required>
-                </div>
-                <div class="form-group">
-                    <label for="Expaned_Energy">Expanded Energy</label>
-                    <input type="number" step="0.0000001" class="form-control" name="Expaned_Energy" required>
-                </div>
-                <div class="mb-3">
-                    <label for="model" class="form-label">Select Model:</label>
+
+                <div class="mb-4">
+                    <label for="model" class="form-label">Selected AI Intelligence:</label>
                     <select class="form-control" id="model" name="model" required>
-                        <option value="DecisionTree">Decision Tree</option>
-                        <option value="RandomForest">Random Forest</option>
-                        <option value="MLP">MLP (Neural Network)</option>
-                        <option value="LogisticRegression">Logistic Regression</option>
-                        <option value="Stacking">Stacking Classifier</option>
-                        <option value="AdaBoost">AdaBoost</option>
-                        <option value="XGBoost">XGBoost</option>
+                        <option value="UnifiedEnsemble" selected>Unified Ensemble ★ (Combined - Best Accuracy)</option>
                     </select>
                 </div>
-                <button type="submit" class="btn btn-primary btn-block">Predict</button>
+                <button type="submit" class="btn btn-primary btn-block w-100 py-3 fw-bold">PREDICT ATTACK</button>
             </form>
 
             {% if attack_type %}
-            <div class="result">
-                Predicted Attack Type: <span style="text-transform: uppercase;display: block;">{{ attack_type}}</span>
-                <!-- <span style="text-transform: uppercase;">{{ msg}}</span> -->
-                <div class="msgconatainer">
-                    {{msg}}
+            <div class="result mt-5 animate__animated animate__zoomIn">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-white mb-0">Detection Result</h4>
+                    <span
+                        class="badge bg-{{ 'danger' if severity == 'Critical' else 'warning' if severity == 'High' else 'info' }} px-3 py-2">
+                        {{ severity }} Severity
+                    </span>
+                </div>
+                <div class="p-3 bg-dark bg-opacity-25 rounded shadow-sm border border-primary border-opacity-25 mb-4">
+                    Predicted Attack: <span class="fw-bold text-uppercase text-info">{{ attack_type }}</span>
+                </div>
+
+                <!-- Mitigation -->
+                <div class="p-3 security-card-info rounded-3 mb-4 text-start">
+                    <div class="security-label mb-1">Mitigation Strategy:</div>
+                    <div class="security-text-highlight">{{ mitigation }}</div>
+                </div>
+            </div>
+
+            {% if prevention %}
+            <div class="ai-prevention-card mt-4 animate__animated animate__fadeInUp" style="animation-delay: 0.5s;">
+                <h4 class="mb-3 text-info"><i class="fas fa-robot me-2"></i> AI Prevention Insights</h4>
+                <div class="p-4 security-card-info rounded-3 text-start">
+                    <div class="security-label mb-2">Recommended Mitigation Steps:</div>
+                    <div class="security-text-highlight lh-lg">
+                        {{ prevention | markdown_to_html | safe }}
+                    </div>
                 </div>
             </div>
             {% endif %}
+            {% endif %}
         </div>
+
+        <!-- Footer -->
+        <footer class="footer mt-auto">
+            <div class="container text-center">
+                <p class="footer-text">© 2026 <span class="footer-highlight">A10</span>. All Rights Reserved.</p>
+            </div>
+        </footer>
 
         <!-- JavaScript Libraries -->
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            function applyPreset(type) {
+                const presets = {
+                    'normal': { 'id': 101000, 'Time': 50, 'Is_CH': 1, 'who_CH': 101000, 'Dist_To_CH': 0, 'ADV_S': 1, 'ADV_R': 4, 'JOIN_S': 1, 'JOIN_R': 0, 'SCH_S': 1, 'SCH_R': 1, 'Rank': 2, 'DATA_S': 100, 'DATA_R': 100, 'Data_Sent_To_BS': 100, 'dist_CH_To_BS': 130, 'send_code': 0, 'Expaned_Energy': 2.46 },
+                    'blackhole': { 'id': 103001, 'Time': 153, 'Is_CH': 1, 'who_CH': 103001, 'Dist_To_CH': 0, 'ADV_S': 1, 'ADV_R': 4, 'JOIN_S': 0, 'JOIN_R': 22, 'SCH_S': 1, 'SCH_R': 0, 'Rank': 0, 'DATA_S': 5, 'DATA_R': 1166, 'Data_Sent_To_BS': 29, 'dist_CH_To_BS': 85, 'send_code': 0, 'Expaned_Energy': 2.06 },
+                    'grayhole': { 'id': 103003, 'Time': 153, 'Is_CH': 1, 'who_CH': 103003, 'Dist_To_CH': 0, 'ADV_S': 1, 'ADV_R': 4, 'JOIN_S': 0, 'JOIN_R': 22, 'SCH_S': 1, 'SCH_R': 0, 'Rank': 0, 'DATA_S': 400, 'DATA_R': 1000, 'Data_Sent_To_BS': 29, 'dist_CH_To_BS': 85, 'send_code': 0, 'Expaned_Energy': 2.06 },
+                    'flooding': { 'id': 105001, 'Time': 253, 'Is_CH': 1, 'who_CH': 105001, 'Dist_To_CH': 0, 'ADV_S': 1, 'ADV_R': 25, 'JOIN_S': 0, 'JOIN_R': 47, 'SCH_S': 1, 'SCH_R': 0, 'Rank': 0, 'DATA_S': 0, 'DATA_R': 1170, 'Data_Sent_To_BS': 7, 'dist_CH_To_BS': 137, 'send_code': 0, 'Expaned_Energy': 0.92 },
+                    'tdma': { 'id': 106040, 'Time': 303, 'Is_CH': 1, 'who_CH': 106040, 'Dist_To_CH': 0, 'ADV_S': 1, 'ADV_R': 1, 'JOIN_S': 0, 'JOIN_R': 89, 'SCH_S': 89, 'SCH_R': 0, 'Rank': 0, 'DATA_S': 0, 'DATA_R': 0, 'Data_Sent_To_BS': 0, 'dist_CH_To_BS': 0, 'send_code': 0, 'Expaned_Energy': 0.007 }
+                };
+                const data = presets[type];
+                if (!data) return;
+                Object.keys(data).forEach(key => {
+                    const input = document.querySelector(`[name="${key}"]`);
+                    if (input) input.value = data[key];
+                });
+                document.querySelector('.prediction-title').scrollIntoView({ behavior: 'smooth' });
+            }
+        </script>
+        {% include 'chatbot_fragment.html' %}
     </div>
 </body>
 

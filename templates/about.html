@@ -3,160 +3,143 @@
 
 <head>
     <meta charset="utf-8">
-    <title>ML project</title>
+    <title>A10 Project</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
 
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,300..800;1,75..100,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;500;700&display=swap"
         rel="stylesheet">
 
-    <!-- Icon Font Stylesheet -->
+    <!-- Icon Font Stylesheet (Restored) -->
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="icon"
+        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=">
 
     <!-- Libraries Stylesheet -->
     <link href="/static/lib/animate/animate.min.css" rel="stylesheet">
     <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
-
-    <!-- Customized Bootstrap Stylesheet -->
     <link href="/static/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Template Stylesheet -->
     <link href="/static/css/style.css" rel="stylesheet">
 </head>
 
 <body>
-
-    <!-- Navbar & Hero Start -->
-    <div class="container-fluid position-relative p-0">
-        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
-            <a href="" class="navbar-brand p-0">
-                <h1 class="text-primary">Unauthorized Access Mitigation</h1>
-                <!-- <img src="/static/img/logo.png" alt="Logo"> -->
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                <span class="fa fa-bars"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarCollapse">
-                <div class="navbar-nav ms-auto py-0">
-                    <a href="{{url_for('index')}}" class="nav-item nav-link " style="color:#0d8383">HOME</a>
-                    <a href="{{url_for('about')}}" class="nav-item nav-link active" style="color:#0d8383">ABOUT</a>
-                    <a href="{{url_for('registration')}}" class="nav-item nav-link"
-                        style="color:#0d8383">REGISTRATION</a>
-                    <a href="{{url_for('login')}}" class="nav-item nav-link" style="color:#0d8383">LOGIN</a>
-                </div>
-        </nav>
-    </div>
-    <!-- Navbar & Hero End -->
-    <!-- Service Start -->
-    <div class="container-fluid service bg-light overflow-hidden py-5">
-        <div class="container py-5">
-            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
-                <h4 class="text-uppercase text-primary">ABOUT</h4>
-                <h5 class="display-6 text-capitalize mb-5">A HYBRID APPROACH FOR DETECTING INTRUSION IN WIRELESS SENSOR
-                    NETWORKS OF INDUSTRY4.0 USING MACHINE LEARNING AND DEEP LEARNING ALGORITHMS</h5>
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg navbar-dark px-4 px-lg-5 py-3 py-lg-0 sticky-top">
+        <a href="{{url_for('index')}}" class="navbar-brand p-0">
+            <h1>CyberDetect</h1>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-0">
+                {% if session.get('logged_in') %}
+                <a href="{{url_for('viewdata')}}" class="nav-item nav-link">VIEWDATA</a>
+                <a href="{{url_for('algo')}}" class="nav-item nav-link">ALGO</a>
+                <a href="{{url_for('upload')}}" class="nav-item nav-link">UPLOAD</a>
+                <a href="{{url_for('prediction')}}" class="nav-item nav-link">PREDICTION</a>
+                <a href="{{url_for('dashboard')}}" class="nav-item nav-link">DASHBOARD</a>
+                <a href="{{url_for('forensics')}}" class="nav-item nav-link">FORENSICS</a>
+                <a href="{{url_for('logout')}}" class="nav-item nav-link">LOGOUT</a>
+                {% else %}
+                <a href="{{url_for('index')}}" class="nav-item nav-link">HOME</a>
+                <a href="{{url_for('about')}}" class="nav-item nav-link active">ABOUT</a>
+                <a href="{{url_for('registration')}}" class="nav-item nav-link">REGISTRATION</a>
+                <a href="{{url_for('login')}}" class="nav-item nav-link">LOGIN</a>
+                <a href="{{url_for('contact')}}" class="nav-item nav-link">CONTACT</a>
+                {% endif %}
             </div>
-            <div class="row gx-0 gy-4 align-items-center">
-                <div class="col-lg-6 col-xl-4 wow fadeInLeft" data-wow-delay="0.2s">
-                    <div class="service-item rounded p-4 mb-4">
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="d-flex">
-                                    <div class="service-content text-end">
-                                        <a href="#" class="h4 d-inline-block mb-3">Real-time Intrusion Detection</a>
-                                        <p class="mb-0">Continuously monitors network traffic in wireless sensor
-                                            networks using ML and DL algorithms.
-                                            Identifies and alerts on suspicious activities instantly, enabling immediate
-                                            threat mitigation.</p>
-                                    </div>
-                                </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Hero Section Start -->
+    <div class="about-hero d-flex align-items-center justify-content-center">
+        <div class="container text-center position-relative" style="z-index: 2;">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h5 class="text-uppercase mb-3 animated slideInDown"
+                        style="color: var(--accent); letter-spacing: 3px; font-family: 'Rajdhani', sans-serif;">
+                        Pioneering WSN Security</h5>
+                    <h1 class="display-3 mb-5 animated slideInDown gradient-text"
+                        style="font-family: 'Orbitron', sans-serif; font-weight: 900; line-height: 1.2;">
+                        AI-Powered Defense<br>Against Protocol Attacks
+                    </h1>
+
+                    <div class="row g-4 mt-5">
+                        <div class="col-md-6 col-lg-3 animated fadeInUp" data-wow-delay="0.1s">
+                            <div class="glass-card p-4 h-100">
+                                <i class="fas fa-shield-alt fa-3x mb-4" style="color: var(--primary);"></i>
+                                <h4 class="mb-3 text-white"
+                                    style="font-family: 'Orbitron', sans-serif; font-size: 1.2rem;">Advanced Threat
+                                    Detection</h4>
+                                <p class="mb-0 text-white-50">Accurate and rapid identification of various cyber attack
+                                    types in real-time.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 animated fadeInUp" data-wow-delay="0.3s">
+                            <div class="glass-card p-4 h-100">
+                                <i class="fas fa-layer-group fa-3x mb-4" style="color: var(--secondary);"></i>
+                                <h4 class="mb-3 text-white"
+                                    style="font-family: 'Orbitron', sans-serif; font-size: 1.2rem;">Ensemble Learning
+                                    Models</h4>
+                                <p class="mb-0 text-white-50">Combining multiple AI algorithms to achieve significantly
+                                    higher detection accuracy.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 animated fadeInUp" data-wow-delay="0.5s">
+                            <div class="glass-card p-4 h-100">
+                                <i class="fas fa-chart-line fa-3x mb-4" style="color: var(--accent);"></i>
+                                <h4 class="mb-3 text-white"
+                                    style="font-family: 'Orbitron', sans-serif; font-size: 1.2rem;">Data Anomaly
+                                    Analysis</h4>
+                                <p class="mb-0 text-white-50">Detecting unusual patterns and outliers in complex WSN
+                                    network traffic data.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 animated fadeInUp" data-wow-delay="0.7s">
+                            <div class="glass-card p-4 h-100">
+                                <i class="fas fa-wifi fa-3x mb-4" style="color: #fff;"></i>
+                                <h4 class="mb-3 text-white"
+                                    style="font-family: 'Orbitron', sans-serif; font-size: 1.2rem;">Enhanced WSN
+                                    Security</h4>
+                                <p class="mb-0 text-white-50">Providing a robust security layer specifically tailored
+                                    for Wireless Sensor Networks.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="service-item rounded p-4 mb-4">
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="d-flex">
-                                    <div class="service-content text-end">
-                                        <a href="#" class="h4 d-inline-block mb-3">Predictive Threat Analysis</a>
-                                        <p class="mb-0">Analyzes historical and current data to forecast potential
-                                            intrusion attempts.
-                                            Allows organizations to proactively strengthen defenses before attacks
-                                            occur.</p>
+                    <!-- Dataset Intelligence Section -->
+                    <div class="mt-5 pt-4">
+                        <h4 class="text-white-50 text-uppercase mb-4" style="letter-spacing: 4px; font-size: 0.9rem;">
+                            Dataset Intelligence</h4>
+                        <div class="row justify-content-center g-4">
+                            <div class="col-md-5 animated fadeInLeft">
+                                <div class="glass-card p-4 h-100 border-start border-primary border-4">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-cloud-download-alt fa-2x me-3 text-primary"></i>
+                                        <h5 class="text-white m-0" style="font-family: 'Orbitron', sans-serif;">Training
+                                            Core</h5>
                                     </div>
+                                    <p class="text-white-50 small mb-0">Utilizes the <strong>WSN-DS (Wireless Sensor
+                                            Network Data Set)</strong> from Kaggle, featuring 374,661 records and 18
+                                        attributes to identify complex attack signatures.</p>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                    <div class="service-item rounded p-4 mb-0">
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="d-flex">
-                                    <div class="service-content text-end">
-                                        <a href="#" class="h4 d-inline-block mb-3">Automated Response Mechanisms</a>
-                                        <p class="mb-0">Automatically initiates predefined countermeasures upon
-                                            detecting an intrusion.
-                                            Reduces response time and minimizes the impact of security breaches without
-                                            human intervention.</p>
+                            <div class="col-md-5 animated fadeInRight">
+                                <div class="glass-card p-4 h-100 border-start border-secondary border-4">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-microchip fa-2x me-3 text-secondary"></i>
+                                        <h5 class="text-white m-0" style="font-family: 'Orbitron', sans-serif;">
+                                            Validation Forge</h5>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="bg-transparent">
-                        <img src="/static/img/b2.jpg" class="img-fluid w-300" alt="">
-                    </div>
-                </div>
-                <div class="col-lg-6 col-xl-4 wow fadeInRight" data-wow-delay="0.2s">
-                    <div class="service-item rounded p-4 mb-4">
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="d-flex">
-                                    <div class="service-content">
-                                        <a href="#" class="h4 d-inline-block mb-3">Enhanced Data Security</a>
-                                        <p class="mb-0">Ensures the integrity and confidentiality of data transmitted
-                                            across wireless sensor networks.
-                                            Utilizes machine learning models to detect anomalies indicating data
-                                            tampering or unauthorized access.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="service-item rounded p-4 mb-4">
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="d-flex">
-                                    <div class="service-content">
-                                        <a href="#" class="h4 d-inline-block mb-3">Network Traffic Optimization</a>
-                                        <p class="mb-0">Identifies and filters out malicious traffic, optimizing overall
-                                            network performance.
-                                            Enhances efficient communication within industrial wireless sensor networks
-                                            by removing threats.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="service-item rounded p-4 mb-0">
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="d-flex">
-                                    <div class="service-content">
-                                        <a href="#" class="h4 d-inline-block mb-3">User Behavior Analytics</a>
-                                        <p class="mb-0">Analyzes user and device behaviors within the network to detect
-                                            insider threats and unusual patterns.
-                                            Adds an additional layer of security by identifying potential risks
-                                            originating from within the organization.</p>
-                                    </div>
+                                    <p class="text-white-50 small mb-0">Validation is powered by high-fidelity
+                                        <strong>Cooja Simulated Datasets</strong>, replicating complex real-world
+                                        protocol interactions to verify multi-threat detection accuracy.
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -165,8 +148,183 @@
             </div>
         </div>
     </div>
-    <!-- Service End -->
-    <!-- JavaScript Libraries -->
+    </div>
+    </div>
+    </div>
+    </div>
+    <!-- Hero Section End -->
+
+    <!-- Technology Section -->
+    <div class="py-5" style="background: var(--bg-color);">
+        <div class="container py-5">
+            <div class="text-center mx-auto mb-5 animated fadeInUp" style="max-width: 700px;">
+                <h4 class="text-primary text-uppercase"
+                    style="font-family: 'Rajdhani', sans-serif; letter-spacing: 2px;">Our Tech Stack</h4>
+                <h2 class="display-6 mb-4 text-white" style="font-family: 'Orbitron', sans-serif;">Powered by Advanced
+                    Algorithms</h2>
+            </div>
+            <div class="row g-4 justify-content-center tech-grid animated fadeInUp" data-wow-delay="0.2s">
+                <div class="col-6 col-sm-4 col-md-2 p-3">
+                    <div class="tech-icon"><i class="fas fa-tree"></i>
+                        <div class="mt-2 h6 text-white small">Decision Tree</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-2 p-3">
+                    <div class="tech-icon"><i class="fas fa-forest"></i>
+                        <div class="mt-2 h6 text-white small">Random Forest</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-2 p-3">
+                    <div class="tech-icon"><i class="fas fa-project-diagram"></i>
+                        <div class="mt-2 h6 text-white small">XGBoost</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-2 p-3">
+                    <div class="tech-icon"><i class="fas fa-rocket"></i>
+                        <div class="mt-2 h6 text-white small">AdaBoost</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-2 p-3">
+                    <div class="tech-icon"><i class="fas fa-layer-group"></i>
+                        <div class="mt-2 h6 text-white small">Deep MLP</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-2 p-3">
+                    <div class="tech-icon"><i class="fas fa-brain"></i>
+                        <div class="mt-2 h6 text-white small">Autoencoder</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Methodology & Attacks Section -->
+    <div class="py-5" style="background: var(--bg-color);">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 animated fadeInLeft">
+                    <h5 class="text-uppercase mb-3"
+                        style="color: var(--accent); letter-spacing: 3px; font-family: 'Rajdhani', sans-serif;">Our
+                        Methodology</h5>
+                    <h2 class="display-5 mb-4 text-white" style="font-family: 'Orbitron', sans-serif;">Defense in Depth
+                        Strategy</h2>
+                    <p class="mb-4 text-white-50">Real-world traffic is unpredictable. While decision trees learn strict
+                        rules, neural networks capture complex non-linear relationships. We maintain a diverse suite of
+                        models to ensure robustness.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <i class="fas fa-check-circle text-primary me-2"></i><span class="text-white">Efficiency
+                                (Decision Trees)</span>
+                        </div>
+                        <div class="col-sm-6">
+                            <i class="fas fa-check-circle text-primary me-2"></i><span class="text-white">Robustness
+                                (Autoencoders)</span>
+                        </div>
+                        <div class="col-sm-6">
+                            <i class="fas fa-check-circle text-primary me-2"></i><span class="text-white">High Accuracy
+                                (~100%)</span>
+                        </div>
+                        <div class="col-sm-6">
+                            <i class="fas fa-check-circle text-primary me-2"></i><span class="text-white">Edge Case
+                                Failsafes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 animated fadeInRight">
+                    <div class="glass-card p-5">
+                        <h4 class="mb-4 text-white" style="font-family: 'Orbitron', sans-serif;">Targeted Threats</h4>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="btn-square bg-primary rounded-circle me-3" style="width: 40px; height: 40px;">
+                                <i class="fas fa-spider text-white"></i>
+                            </div>
+                            <span class="text-white">Blackhole Attacks</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="btn-square bg-secondary rounded-circle me-3" style="width: 40px; height: 40px;">
+                                <i class="fas fa-ghost text-white"></i>
+                            </div>
+                            <span class="text-white">Grayhole Attacks</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="btn-square bg-danger rounded-circle me-3" style="width: 40px; height: 40px;">
+                                <i class="fas fa-clock text-white"></i>
+                            </div>
+                            <span class="text-white">TDMA Scheduling Attacks</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="btn-square bg-info rounded-circle me-3" style="width: 40px; height: 40px;">
+                                <i class="fas fa-water text-white"></i>
+                            </div>
+                            <span class="text-white">Flooding Attacks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="py-5" style="background: radial-gradient(circle at center, #1b102e, #0c0422);">
+        <div class="container py-5">
+            <div class="text-center mx-auto mb-5 animated fadeInUp" style="max-width: 700px;">
+                <h4 class="text-primary text-uppercase"
+                    style="font-family: 'Rajdhani', sans-serif; letter-spacing: 2px;">The Minds Behind A10</h4>
+                <h2 class="display-6 mb-4 text-white" style="font-family: 'Orbitron', sans-serif;">Our Development Team
+                </h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-3 col-md-6 animated fadeInUp" data-wow-delay="0.1s">
+                    <div class="glass-card p-4 text-center h-100">
+                        <div class="mx-auto mb-4"
+                            style="width: 100px; height: 100px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #fff;">
+                            B
+                        </div>
+                        <h5 class="mb-1 text-white">Boya Lakshmi Moksha</h5>
+                        <small class="text-white-50">224g1a3246@srit.ac.in</small>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 animated fadeInUp" data-wow-delay="0.3s">
+                    <div class="glass-card p-4 text-center h-100">
+                        <div class="mx-auto mb-4"
+                            style="width: 100px; height: 100px; background: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #fff;">
+                            C
+                        </div>
+                        <h5 class="mb-1 text-white">Chinnapareddygari Dinesh Reddy</h5>
+                        <small class="text-white-50">224g1a3218@srit.ac.in</small>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 animated fadeInUp" data-wow-delay="0.5s">
+                    <div class="glass-card p-4 text-center h-100">
+                        <div class="mx-auto mb-4"
+                            style="width: 100px; height: 100px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #fff;">
+                            P
+                        </div>
+                        <h5 class="mb-1 text-white">Penukonda Karthik</h5>
+                        <small class="text-white-50">224g1a3239@srit.ac.in</small>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 animated fadeInUp" data-wow-delay="0.7s">
+                    <div class="glass-card p-4 text-center h-100">
+                        <div class="mx-auto mb-4"
+                            style="width: 100px; height: 100px; background: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #fff;">
+                            R
+                        </div>
+                        <h5 class="mb-1 text-white">Ramugalla Akash</h5>
+                        <small class="text-white-50">224g1a3206@srit.ac.in</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto">
+        <div class="container text-center">
+            <p class="footer-text">© 2026 <span class="footer-highlight">A10</span>. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/static/lib/wow/wow.min.js"></script>
@@ -174,10 +332,8 @@
     <script src="/static/lib/waypoints/waypoints.min.js"></script>
     <script src="/static/lib/counterup/counterup.min.js"></script>
     <script src="/static/lib/owlcarousel/owl.carousel.min.js"></script>
-
-
-    <!-- Template Javascript -->
     <script src="/static/js/main.js"></script>
+    {% include 'chatbot_fragment.html' %}
 </body>
 
 </html>
